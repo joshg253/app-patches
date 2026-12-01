@@ -132,3 +132,9 @@ node_modules/
 # Ignore IDEA files
 .idea/
 local.properties
+
+### Signing keys (never commit)
+*.keystore
+*.jks
+*.bks
+*.p12
