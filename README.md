@@ -51,6 +51,20 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 - Keep your APK signing keystore safe and out of git. Patched apps can only be updated in place
   when they are signed with the same key.
 
+### 🚢 Developing & releasing
+
+- Make all changes on the `dev` branch and use semantic commit messages: `feat:` and `fix:` create a new
+  release, `chore:` and `docs:` do not.
+- Run **Actions > Release > Run workflow** on `dev` (or `gh workflow run release.yml --ref dev`) to publish a
+  pre-release. For a stable release, merge `dev` into `main` (no squash) and run it on `main`.
+- Never force push. The release bot adds its own commits, so `git pull` before pushing again.
+- Don't hand-edit generated files: `patches-list.json`, `patches-bundle.json`, `PATCHES.md`, `CHANGELOG.md`
+  and the patches table above.
+- Releases are signed with the key in `morphe-signing.pub`. The private key lives only in the
+  `MORPHE_SIGNING_KEY` Actions secret and in a private backup. If it is lost or leaked, run
+  `./gradlew generateSigningKey`, commit the new `.pub`, replace the secret, and confirm the new key in Morphe Manager.
+- Morphe Manager only shows pre-releases when "pre-release" is enabled for this source.
+
 See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation) for more information.
 
 ## 📜 License
